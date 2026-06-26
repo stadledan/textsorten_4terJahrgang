@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textsorten · Deutsch für die HTL-Aufnahme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7FB; --surface:#FFFFFF; --surface-2:#F2F4F9;
+    --ink:#171A2B; --ink-soft:#3A3F58; --muted:#71768F; --faint:#9AA0B6;
+    --line:#E4E7F0; --line-soft:#EDEFF6;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+    --serif:"Lora",Georgia,serif;
+    --accent:#4C5BD4; --accent-ink:#2c3aa8;
+    --shadow:0 1px 2px rgba(20,24,50,.04),0 8px 24px rgba(20,24,50,.06);
+    --shadow-lg:0 12px 40px rgba(20,24,50,.10);
+    --r:16px; --r-sm:11px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+
+  /* ---------- LAYOUT ---------- */
+  .app{display:grid; grid-template-columns:272px 1fr; min-height:100vh;}
+
+  /* ---------- SIDEBAR ---------- */
+  .side{position:sticky; top:0; align-self:start; height:100vh; background:#13162A; color:#C9CEE6; display:flex; flex-direction:column; padding:26px 18px; overflow-y:auto;}
+  .brand{display:flex; gap:11px; align-items:center; padding:0 8px 4px;}
+  .brand .mark{width:38px; height:38px; border-radius:11px; background:linear-gradient(150deg,#5B6BF0,#8A7BF5); display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 6px 16px rgba(91,107,240,.45);}
+  .brand .mark svg{width:21px; height:21px;}
+  .brand h1{font-family:var(--display); font-size:16.5px; font-weight:700; color:#fff; margin:0; line-height:1.15; letter-spacing:-.01em;}
+  .brand p{margin:1px 0 0; font-size:11px; color:#7C82A6; font-weight:500; letter-spacing:.02em;}
+
+  .nav-label{font-size:10.5px; font-weight:700; letter-spacing:.16em; color:#5C627F; padding:0 10px; margin:24px 0 8px;}
+  .nav{display:flex; flex-direction:column; gap:2px;}
+  .nav a{display:flex; align-items:center; gap:11px; padding:10px 11px; border-radius:10px; color:#C2C7E0; text-decoration:none; font-size:14.5px; font-weight:500; transition:background .15s,color .15s; cursor:pointer;}
+  .nav a .dot{width:9px; height:9px; border-radius:50%; flex:none; background:var(--d,#5B6BF0); box-shadow:0 0 0 0 transparent; transition:box-shadow .2s;}
+  .nav a .eb{margin-left:auto; font-size:9.5px; font-weight:700; letter-spacing:.1em; color:#565C7C; transition:color .15s;}
+  .nav a:hover{background:rgba(255,255,255,.05); color:#fff;}
+  .nav a.active{background:rgba(255,255,255,.09); color:#fff; font-weight:600;}
+  .nav a.active .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--d) 28%,transparent);}
+  .nav a.active .eb{color:#9CA2C4;}
+  .nav a:focus-visible{outline:2px solid #8A7BF5; outline-offset:2px;}
+
+  .side-foot{margin-top:auto; padding-top:18px;}
+  .printbtn{width:100%; display:flex; align-items:center; justify-content:center; gap:9px; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.14); border-radius:11px; padding:11px; font-family:var(--body); font-size:13.5px; font-weight:600; cursor:pointer; transition:background .15s;}
+  .printbtn:hover{background:rgba(255,255,255,.16);}
+  .printbtn svg{width:16px; height:16px;}
+  .side-foot p{font-size:10.5px; color:#5C627F; text-align:center; margin:12px 4px 0; line-height:1.5;}
+
+  /* ---------- MAIN ---------- */
+  .main{padding:0; min-width:0;}
+  .wrap{max-width:880px; margin:0 auto; padding:46px 40px 90px;}
+  .section{display:none; animation:fade .35s ease;}
+  .section.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+  /* hero */
+  .eyebrow{font-family:var(--display); font-size:12.5px; font-weight:700; letter-spacing:.2em; color:var(--accent); margin-bottom:14px;}
+  .hero h2{font-family:var(--display); font-size:46px; line-height:1.04; font-weight:700; letter-spacing:-.025em; margin:0 0 14px; color:var(--ink);}
+  .hero .tag{font-size:19px; line-height:1.5; color:var(--ink-soft); max-width:38ch; margin:0;}
+
+  /* structure bar */
+  .struct{margin:34px 0 6px;}
+  .struct .bar{display:flex; gap:5px; height:54px; border-radius:12px; overflow:hidden;}
+  .struct .seg{display:flex; flex-direction:column; justify-content:center; padding:0 16px; color:#fff; font-weight:600;}
+  .struct .seg small{font-size:10px; font-weight:700; letter-spacing:.12em; opacity:.85; text-transform:uppercase;}
+  .struct .seg b{font-size:14px; font-weight:700; line-height:1.1;}
+
+  /* generic blocks */
+  h3.block{font-family:var(--display); font-size:13px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin:42px 0 16px; display:flex; align-items:center; gap:10px;}
+  h3.block::before{content:""; width:18px; height:2.5px; border-radius:2px; background:var(--accent);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:22px 24px; box-shadow:var(--shadow);}
+  .card h4{font-family:var(--display); font-size:16px; font-weight:600; margin:0 0 14px; color:var(--ink); letter-spacing:-.01em;}
+
+  /* steckbrief */
+  .spec{list-style:none; margin:0; padding:0;}
+  .spec li{display:flex; gap:14px; padding:9px 0; border-bottom:1px solid var(--line-soft); font-size:14.5px;}
+  .spec li:last-child{border-bottom:none;}
+  .spec li .k{flex:none; width:104px; color:var(--muted); font-weight:600; font-size:12.5px; letter-spacing:.02em; padding-top:1px; text-transform:uppercase;}
+  .spec li .v{color:var(--ink-soft); font-weight:500;}
+
+  /* bullet lists */
+  .ul{list-style:none; margin:0; padding:0;}
+  .ul li{position:relative; padding:7px 0 7px 26px; font-size:14.8px; color:var(--ink-soft); line-height:1.5;}
+  .ul li::before{content:""; position:absolute; left:3px; top:14px; width:7px; height:7px; border-radius:2px; background:var(--accent); transform:rotate(45deg);}
+  .ul.check li::before{content:"✓"; left:0; top:6px; width:auto; height:auto; background:none; color:var(--accent); font-weight:800; font-size:14px; transform:none;}
+  .ul.cross li::before{content:"✕"; left:1px; top:7px; width:auto; height:auto; background:none; color:#E0517A; font-weight:800; font-size:12px; transform:none;}
+
+  /* ---------- MUSTERTEXT (signature) ---------- */
+  .example{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden;}
+  .example .ex-head{padding:16px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:11px; background:color-mix(in srgb,var(--accent) 5%,#fff);}
+  .example .ex-head .ic{width:30px; height:30px; border-radius:9px; background:var(--accent); display:flex; align-items:center; justify-content:center; flex:none;}
+  .example .ex-head .ic svg{width:16px; height:16px;}
+  .example .ex-head .t{font-family:var(--display); font-weight:600; font-size:15.5px;}
+  .example .ex-head .t small{display:block; font-family:var(--body); font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .ex-body{padding:8px 24px 22px;}
+  .ex-part{position:relative; padding:16px 0 4px;}
+  .ex-part + .ex-part{border-top:1px dashed var(--line);}
+  .ex-tag{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.12em; color:var(--accent); background:color-mix(in srgb,var(--accent) 11%,#fff); padding:3px 9px; border-radius:6px; margin-bottom:9px;}
+  .ex-row{display:grid; grid-template-columns:1fr 224px; gap:22px; align-items:start;}
+  .ex-text{font-family:var(--serif); font-size:16.5px; line-height:1.74; color:#22253A; margin:0;}
+  .ex-text mark.hot{background:color-mix(in srgb,var(--accent) 18%,#fff); color:var(--accent-ink); padding:1px 4px; border-radius:4px; font-weight:500;}
+  .ex-note{font-size:12.5px; line-height:1.5; color:var(--muted); border-left:2px solid var(--accent); padding:2px 0 2px 13px; margin-top:3px;}
+  .ex-note b{color:var(--accent-ink); font-weight:700;}
+
+  /* phrases */
+  .phrases{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .pg h5{font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 10px;}
+  .pg .chip{display:block; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:8px 12px; font-size:13.5px; color:var(--ink-soft); margin-bottom:7px; font-family:var(--serif); font-style:italic;}
+
+  /* variants */
+  .variants{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .variant{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm); padding:15px 17px; box-shadow:var(--shadow);}
+  .variant b{font-family:var(--display); font-size:14.5px; color:var(--ink); display:block; margin-bottom:3px;}
+  .variant span{font-size:13px; color:var(--muted); line-height:1.45;}
+
+  /* ---------- OVERVIEW ---------- */
+  .ov-hero{padding:8px 0 4px;}
+  .ov-hero .eyebrow{color:#5B6BF0;}
+  .ov-hero h2{font-size:52px;}
+  .ov-cards{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:30px;}
+  .ov-card{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 20px; box-shadow:var(--shadow); cursor:pointer; text-decoration:none; color:inherit; transition:transform .18s,box-shadow .18s,border-color .18s; overflow:hidden;}
+  .ov-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c);}
+  .ov-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:color-mix(in srgb,var(--c) 40%,var(--line));}
+  .ov-card .eb{font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--c);}
+  .ov-card h3{font-family:var(--display); font-size:21px; font-weight:600; margin:7px 0 6px; letter-spacing:-.01em;}
+  .ov-card p{margin:0; font-size:14px; color:var(--muted); line-height:1.5;}
+  .ov-card .go{margin-top:13px; font-size:13px; font-weight:600; color:var(--c); display:flex; align-items:center; gap:6px;}
+
+  .tips{margin-top:14px; background:#13162A; border-radius:var(--r); padding:30px 32px; color:#D5D9EE;}
+  .tips h3{font-family:var(--display); color:#fff; font-size:20px; margin:0 0 6px; letter-spacing:-.01em;}
+  .tips .sub{color:#8E94B6; font-size:13.5px; margin:0 0 22px;}
+  .tips .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .tips .step{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:16px 17px;}
+  .tips .step .n{font-family:var(--display); font-size:13px; font-weight:700; color:#8A7BF5; letter-spacing:.1em;}
+  .tips .step b{display:block; font-size:15px; color:#fff; margin:4px 0 5px; font-family:var(--display); font-weight:600;}
+  .tips .step span{font-size:12.8px; color:#9CA2C4; line-height:1.5;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .side{position:sticky; top:0; height:auto; flex-direction:column; padding:16px 16px 12px; z-index:20;}
+    .brand{padding:0 2px;}
+    .nav-label{display:none;}
+    .nav{flex-direction:row; gap:7px; overflow-x:auto; padding:14px 2px 4px; -webkit-overflow-scrolling:touch;}
+    .nav a{flex:none; white-space:nowrap; padding:8px 13px; border-radius:20px; background:rgba(255,255,255,.06); font-size:13.5px;}
+    .nav a .eb{display:none;}
+    .side-foot{margin-top:12px;}
+    .printbtn{width:auto; padding:9px 16px;}
+    .side-foot p{display:none;}
+    .wrap{padding:30px 20px 70px;}
+    .hero h2{font-size:34px;} .ov-hero h2{font-size:36px;}
+    .hero .tag{font-size:17px;}
+    .grid2,.grid3,.variants,.ov-cards{grid-template-columns:1fr;}
+    .phrases,.tips .steps{grid-template-columns:1fr;}
+    .ex-row{grid-template-columns:1fr; gap:8px;}
+    .ex-note{border-left:none; border-top:2px solid var(--accent); padding:9px 0 0; margin-top:7px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    @page{size:A4; margin:16mm 15mm;}
+    body{background:#fff;}
+    .app{display:block;}
+    .side{display:none;}
+    .wrap{max-width:none; margin:0; padding:0;}
+    .section{display:block !important; animation:none; page-break-before:always;}
+    .section:first-of-type{page-break-before:avoid;}
+    .card,.example,.variant,.ov-card,.tips{box-shadow:none; break-inside:avoid;}
+    .example,.ex-part,.card{break-inside:avoid;}
+    .ex-row{grid-template-columns:1fr 200px;}
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <div><h1>Textsorten</h1><p>Deutsch · Aufnahme HTL Wels</p></div>
+    </div>
+    <div class="nav-label">SCHREIBARTEN</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button class="printbtn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Alles drucken</button>
+      <p>Tipp: Drucken gibt dir alle Textsorten als komplettes Heft (PDF).</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main"><div class="wrap" id="content"></div></main>
+</div>
+
+<script>
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>';
+
+const DATA = [
+{
+  key:'erzaehlung', nav:'Erzählung', eyebrow:'ERZÄHLEN', accent:'#4C5BD4',
+  title:'Die Erzählung',
+  tag:'Ein Erlebnis oder eine erfundene Geschichte spannend und lebendig erzählen.',
+  aufbau:[
+    {t:'Einleitung', d:'Ort, Zeit und Personen vorstellen – und neugierig machen.', w:20},
+    {t:'Hauptteil', d:'Die Handlung steigt Schritt für Schritt bis zum Höhepunkt.', w:60},
+    {t:'Schluss', d:'Die Geschichte geht aus, oft mit einem Gefühl oder Gedanken.', w:20}
+  ],
+  spec:[['Ziel','unterhalten, Spannung erzeugen'],['Zeitform','Präteritum (Vergangenheit)'],['Perspektive','Ich-Form oder Er-/Sie-Form'],['Sprache','lebendig, anschaulich, mit wörtlicher Rede']],
+  merkmale:['Spannungsbogen mit einem klaren Höhepunkt','Anschauliche Verben und treffende Adjektive','Wörtliche Rede macht die Geschichte lebendig','Gefühle und Gedanken der Personen','Abwechslungsreiche Satzanfänge'],
+  beispiel:{titel:'Der Schreck in der Höhle', sub:'Erlebniserzählung',
+    parts:[
+      {tag:'EINLEITUNG', text:'An einem heißen Sommernachmittag radelte ich mit meinem Freund Paul zum alten Steinbruch. Schon lange wollten wir die geheimnisvolle Höhle erkunden, von der alle in der Schule erzählten.', note:'<b>Neugierig machen:</b> Wann, wo und mit wem – und ein erstes Rätsel (die Höhle).'},
+      {tag:'HAUPTTEIL', text:'Je tiefer wir in den dunklen Gang vordrangen, desto kälter wurde die Luft. <mark class="hot">Plötzlich hörte ich hinter mir ein dumpfes Knurren. Mein Herz klopfte bis zum Hals.</mark> Paul packte mich am Arm. Ganz langsam drehten wir uns um.', note:'<b>Der Höhepunkt:</b> die spannendste Stelle. Hier kurze Sätze und Gefühle einbauen.'},
+      {tag:'SCHLUSS', text:'Zum Glück war es nur ein kleiner Dachs, der sich genauso erschrocken hatte wie wir. Erleichtert lachten wir los und radelten nach Hause. Diesen Ausflug werde ich nie vergessen.', note:'<b>Auflösung + Gefühl:</b> Wie geht es aus? Wie fühlst du dich am Ende?'}
+    ]},
+  checkliste:['Es gibt einen roten Faden und einen klaren Höhepunkt','Die Vergangenheit (Präteritum) ist durchgehalten','Jeder neue Abschnitt ist ein eigener Absatz','Die Satzanfänge sind abwechslungsreich','Der Titel macht neugierig'],
+  fehler:['Nur aufzählen: „Dann …, dann …, dann …“ ohne Spannung','Kein erkennbarer Höhepunkt','Die Zeitform wechselt mitten im Text','Zu wenig Gefühle – die Geschichte bleibt blass'],
+  saetze:[
+    {g:'Einleitung', items:['An einem … Tag …','Eines Morgens …','Alles begann, als …']},
+    {g:'Spannung', items:['Plötzlich …','Auf einmal …','Mir stockte der Atem …','Im selben Moment …']},
+    {g:'Schluss', items:['Erleichtert …','Zum Glück …','Diesen Tag werde ich nie vergessen.']}
+  ],
+  varianten:[
+    {t:'Erlebniserzählung', d:'Etwas wirklich Erlebtes spannend erzählt.'},
+    {t:'Fantasiegeschichte', d:'Eine frei erfundene Geschichte.'},
+    {t:'Reizwortgeschichte', d:'Drei vorgegebene Wörter müssen vorkommen.'},
+    {t:'Bildergeschichte', d:'Eine Geschichte zu vorgegebenen Bildern.'},
+    {t:'Fortsetzungsgeschichte', d:'Ein Anfang ist gegeben, du schreibst weiter.'},
+    {t:'Nacherzählung', d:'Eine gehörte Geschichte mit eigenen Worten.'}
+  ]
+},
+{
+  key:'bericht', nav:'Bericht', eyebrow:'INFORMIEREN', accent:'#1C7ED6',
+  title:'Der Bericht',
+  tag:'Sachlich und genau über ein Ereignis informieren – ganz ohne Gefühle.',
+  aufbau:[
+    {t:'Einleitung', d:'Das Wichtigste zuerst: Was ist wann und wo passiert?', w:24},
+    {t:'Hauptteil', d:'Der genaue Ablauf der Reihe nach, alle W-Fragen.', w:52},
+    {t:'Schluss', d:'Folgen oder Ergebnis – wie ging es aus?', w:24}
+  ],
+  spec:[['Ziel','sachlich informieren'],['Zeitform','Präteritum (Vergangenheit)'],['Perspektive','neutral, kein „ich“'],['Sprache','sachlich, knapp, keine Wertungen']],
+  merkmale:['Beantwortet die W-Fragen: wer, was, wann, wo, wie, warum','Sachlich und neutral – keine Spannung, keine Gefühle','Genaue Angaben: Datum, Uhrzeit, Ort','Alles in der richtigen zeitlichen Reihenfolge','Keine wörtliche Rede (höchstens indirekte Rede)'],
+  beispiel:{titel:'Verkehrsunfall an der Kreuzung', sub:'Ereignisbericht',
+    parts:[
+      {tag:'EINLEITUNG', text:'Am Montag, dem 5. Mai, ereignete sich gegen 7:45 Uhr an der Kreuzung Hauptstraße/Schulgasse ein Verkehrsunfall.', note:'<b>Das Wichtigste zuerst:</b> Was? Wann? Wo? – kompakt im ersten Satz.'},
+      {tag:'HAUPTTEIL', text:'Ein Radfahrer wollte die Straße überqueren, als ein Auto aus der Schulgasse einbog. Der Fahrer konnte nicht rechtzeitig bremsen und touchierte das Fahrrad. Der Radfahrer stürzte und verletzte sich leicht am Arm. Passanten verständigten sofort die Rettung.', note:'<b>Der Ablauf:</b> Schritt für Schritt, sachlich, in der Vergangenheit.'},
+      {tag:'SCHLUSS', text:'Der Verletzte wurde ins Krankenhaus gebracht. Als Ursache gilt die schlechte Sicht durch parkende Autos.', note:'<b>Folgen + Ursache:</b> Wie ging es aus und warum kam es dazu?'}
+    ]},
+  checkliste:['Alle W-Fragen sind beantwortet','Der Text ist sachlich und neutral','Die zeitliche Reihenfolge stimmt','Datum, Uhrzeit und Ort sind genau angegeben','Keine eigene Meinung, keine Spannung'],
+  fehler:['Gefühle oder Wertungen einbauen („Es war furchtbar!“)','Spannend erzählen statt sachlich berichten','Eine W-Frage vergessen','Wörtliche Rede verwenden'],
+  saetze:[
+    {g:'Einleitung', items:['Am … ereignete sich …','Gegen … Uhr kam es zu …']},
+    {g:'Ablauf', items:['Zunächst …','Anschließend …','Daraufhin …','Kurze Zeit später …']},
+    {g:'Schluss', items:['Als Ursache gilt …','In der Folge …']}
+  ]
+},
+{
+  key:'beschreibung', nav:'Beschreibung', eyebrow:'BESCHREIBEN', accent:'#E8910C',
+  title:'Die Beschreibung',
+  tag:'Eine Person, ein Tier, einen Gegenstand oder einen Vorgang so genau schildern, dass sich jeder ein Bild machen kann.',
+  aufbau:[
+    {t:'Einleitung', d:'Was wird beschrieben? Ein kurzer Überblick.', w:22},
+    {t:'Hauptteil', d:'Die Einzelheiten in einer festen Reihenfolge.', w:56},
+    {t:'Schluss', d:'Eine Besonderheit oder der Gesamteindruck.', w:22}
+  ],
+  spec:[['Ziel','ein genaues Bild geben'],['Zeitform','Präsens (Gegenwart)'],['Perspektive','sachlich'],['Sprache','genau, viele treffende Adjektive']],
+  merkmale:['Durchgehend Präsens (Gegenwart)','Viele genaue Adjektive und Maße','Eine logische Reihenfolge (z. B. von oben nach unten)','Sachlich, ohne Spannung','Bei einem Vorgang: Schritt für Schritt in der richtigen Reihenfolge'],
+  beispiel:{titel:'Meine beste Freundin Lena', sub:'Personenbeschreibung',
+    parts:[
+      {tag:'EINLEITUNG', text:'Meine beste Freundin Lena ist zwölf Jahre alt und besucht dieselbe Klasse wie ich.', note:'<b>Überblick:</b> Wer wird beschrieben?'},
+      {tag:'HAUPTTEIL', text:'Sie ist schlank und etwa 1,55 Meter groß. Ihr rundes Gesicht wird von langen, braunen Locken umrahmt. Besonders auffällig sind ihre großen blauen Augen und ihr freundliches Lächeln. Meist trägt sie bequeme Jeans und bunte Pullover.', note:'<b>Genau und geordnet:</b> vom Allgemeinen ins Detail, Präsens, viele Adjektive.'},
+      {tag:'SCHLUSS', text:'An Lena gefällt mir besonders, dass man sie schon von Weitem an ihrem fröhlichen Lachen erkennt.', note:'<b>Besonderheit:</b> Was macht sie unverwechselbar?'}
+    ]},
+  checkliste:['Eine klare Reihenfolge ist eingehalten','Viele genaue Adjektive sind verwendet','Alles steht im Präsens','Nichts Wichtiges wurde vergessen','Der Text ist sachlich'],
+  fehler:['Alles durcheinander, ohne Reihenfolge','Vergangenheit statt Präsens','Zu ungenau („Sie ist nett.“)','Bei einem Vorgang Schritte vertauschen'],
+  saetze:[
+    {g:'Einleitung', items:['Hier wird … beschrieben.','… ist etwa … groß / alt.']},
+    {g:'Details', items:['Besonders auffällig ist …','Oben / Darunter / An der Seite …','Außerdem hat … ']},
+    {g:'Vorgang', items:['Zuerst …','Danach …','Zum Schluss …']}
+  ],
+  varianten:[
+    {t:'Personenbeschreibung', d:'Aussehen und auffällige Merkmale.'},
+    {t:'Gegenstandsbeschreibung', d:'Form, Farbe, Größe, Material, Zweck.'},
+    {t:'Tierbeschreibung', d:'Aussehen und Besonderheiten eines Tieres.'},
+    {t:'Vorgangsbeschreibung', d:'Wie etwas Schritt für Schritt gemacht wird.'},
+    {t:'Wegbeschreibung', d:'Den Weg von A nach B genau erklären.'}
+  ]
+},
+{
+  key:'brief', nav:'Brief & E-Mail', eyebrow:'MITTEILEN', accent:'#E64980',
+  title:'Brief & E-Mail',
+  tag:'Jemandem schreiben – persönlich an Freunde und Familie oder offiziell an eine Firma oder Behörde.',
+  aufbau:[
+    {t:'Kopf & Anrede', d:'Ort, Datum und die passende Anrede.', w:22},
+    {t:'Hauptteil', d:'Einleitung (Warum schreibe ich?) und dein Anliegen.', w:56},
+    {t:'Gruß', d:'Schlusssatz, passende Grußformel und dein Name.', w:22}
+  ],
+  spec:[['Ziel','etwas mitteilen oder erbitten'],['Zeitform','je nach Inhalt'],['Perspektive','„ich“ an „du“ oder „Sie“'],['Sprache','persönlich (privat) oder höflich-sachlich (offiziell)']],
+  merkmale:['Die richtige Anrede: „Liebe/r …,“ (privat) oder „Sehr geehrte …,“ (offiziell)','Eine passende Grußformel am Ende','Ort und Datum stehen oben','Bei offiziellen Briefen: ein Betreff und durchgehend „Sie“','Sinnvolle Absätze'],
+  beispiel:{titel:'Brief an die Oma', sub:'persönlicher Brief',
+    parts:[
+      {tag:'KOPF & ANREDE', text:'Wels, 12. Mai 2026<br><br>Liebe Oma,', note:'<b>Ort, Datum, Anrede:</b> nach der Anrede ein Beistrich, dann klein weiter.'},
+      {tag:'EINLEITUNG & HAUPTTEIL', text:'wie geht es dir? Mir geht es gut, und ich möchte dir unbedingt von meinem Wochenende erzählen. Am Samstag waren wir nämlich im Freizeitpark. Ich bin zum ersten Mal mit der großen Achterbahn gefahren – das war aufregend!', note:'<b>Persönlicher Ton:</b> erst ein netter Einstieg, dann dein Anliegen.'},
+      {tag:'GRUSS', text:'Ich hoffe, wir sehen uns bald wieder. Bis dahin alles Gute!<br><br>Liebe Grüße<br>dein Max', note:'<b>Schlusssatz + Grußformel + Name.</b>'}
+    ]},
+  checkliste:['Die Anrede passt (du oder Sie)','Die Grußformel passt zur Anrede','Ort und Datum stehen oben','Das Anliegen ist klar und in Absätze gegliedert'],
+  fehler:['Anrede oder Grußformel vergessen','Privat und offiziell vermischen','Im offiziellen Brief zu salopp schreiben','Den Betreff (bei offiziellen Briefen) weglassen'],
+  saetze:[
+    {g:'Privat', items:['Liebe/r …,','Wie geht es dir?','Ich schreibe dir, weil …','Liebe Grüße']},
+    {g:'Offiziell', items:['Sehr geehrte Damen und Herren,','Ich wende mich an Sie, weil …','Mit freundlichen Grüßen']},
+    {g:'Schluss', items:['Ich freue mich auf …','Über eine Antwort würde ich mich freuen.']}
+  ],
+  varianten:[
+    {t:'Persönlicher Brief', d:'An Freunde oder Familie – herzlich und locker.'},
+    {t:'Offizieller Brief / E-Mail', d:'An Firmen oder Ämter – höflich, sachlich, mit Betreff.'}
+  ]
+},
+{
+  key:'inhaltsangabe', nav:'Inhaltsangabe', eyebrow:'ZUSAMMENFASSEN', accent:'#7950F2',
+  title:'Die Inhaltsangabe',
+  tag:'Einen Text kurz, sachlich und mit eigenen Worten zusammenfassen.',
+  aufbau:[
+    {t:'Einleitungssatz', d:'Titel, Autor/Textart und das Thema in einem Satz.', w:24},
+    {t:'Hauptteil', d:'Der Inhalt knapp und in eigenen Worten, der Reihe nach.', w:52},
+    {t:'Schluss', d:'Die Kernaussage oder wie der Text endet.', w:24}
+  ],
+  spec:[['Ziel','das Wichtigste knapp wiedergeben'],['Zeitform','Präsens (Gegenwart)'],['Perspektive','sachlich, kein „ich“'],['Sprache','knapp, eigene Worte, keine wörtliche Rede']],
+  merkmale:['Durchgehend Präsens','Eigene Worte – nicht abschreiben','Nur das Wesentliche, keine Details oder Beispiele','Sachlich, ohne Spannung und ohne Meinung','Ein Einleitungssatz nennt Titel, Autor und Thema'],
+  beispiel:{titel:'„Der beste Tag“ von Anna Bauer', sub:'Inhaltsangabe einer Kurzgeschichte',
+    parts:[
+      {tag:'EINLEITUNGSSATZ', text:'Die Kurzgeschichte „Der beste Tag“ von Anna Bauer handelt von einem Jungen, der lernt, dass Freundschaft wichtiger ist als Gewinnen.', note:'<b>Titel + Autor + Thema</b> – alles in einem Satz, im Präsens.'},
+      {tag:'HAUPTTEIL', text:'Tom möchte unbedingt das Fußballturnier gewinnen. Während des Spiels verletzt sich sein bester Freund. Tom muss sich entscheiden, ob er weiterspielt oder ihm hilft. Schließlich bricht er das Spiel ab und kümmert sich um seinen Freund.', note:'<b>Nur das Wichtigste:</b> in eigenen Worten, in der richtigen Reihenfolge.'},
+      {tag:'SCHLUSS', text:'Am Ende versteht Tom, dass ihm sein Freund mehr bedeutet als ein Pokal.', note:'<b>Kernaussage:</b> Worauf läuft der Text hinaus?'}
+    ]},
+  checkliste:['Der Einleitungssatz nennt Titel und Thema','Alles steht im Präsens','Der Text ist in eigenen Worten geschrieben','Nur das Wesentliche kommt vor','Keine eigene Meinung'],
+  fehler:['Nacherzählen statt zusammenfassen','Vergangenheit statt Präsens','Wörtliche Rede übernehmen','Eine eigene Meinung einbauen','Zu lang und zu detailliert'],
+  saetze:[
+    {g:'Einleitung', items:['Die Geschichte „…“ von … handelt von …','In dem Text geht es um …']},
+    {g:'Verlauf', items:['Zu Beginn …','Im Verlauf …','Daraufhin …']},
+    {g:'Schluss', items:['Am Ende …','Schließlich …']}
+  ]
+},
+{
+  key:'stellungnahme', nav:'Stellungnahme', eyebrow:'ARGUMENTIEREN', accent:'#F0632F',
+  title:'Die Stellungnahme',
+  tag:'Deine Meinung zu einem Thema sagen und mit guten Argumenten begründen.',
+  aufbau:[
+    {t:'Einleitung', d:'Das Thema nennen und deine Meinung andeuten.', w:22},
+    {t:'Hauptteil', d:'Argumente mit Begründung und Beispiel – das stärkste zuletzt.', w:56},
+    {t:'Schluss', d:'Deine Meinung zusammenfassen oder eine Forderung stellen.', w:22}
+  ],
+  spec:[['Ziel','überzeugen'],['Zeitform','meist Präsens'],['Perspektive','deine begründete Meinung'],['Sprache','klar, sachlich, überzeugend']],
+  merkmale:['Eine klare Position (deine Meinung)','Jedes Argument hat eine Begründung („weil …“) und ein Beispiel','Die Argumente sind sortiert: vom schwachen zum stärksten','Bezugswörter verbinden die Argumente (außerdem, deshalb …)','Ein überzeugender Schluss'],
+  beispiel:{titel:'Sollen Handys im Unterricht erlaubt sein?', sub:'Stellungnahme',
+    parts:[
+      {tag:'EINLEITUNG', text:'In vielen Schulen wird darüber diskutiert, ob Handys im Unterricht erlaubt sein sollen. Meiner Meinung nach sollten Handys nur in den Pausen verwendet werden.', note:'<b>Thema + Meinung:</b> Worum geht es und wie stehst du dazu?'},
+      {tag:'HAUPTTEIL', text:'Einerseits können Handys helfen, zum Beispiel beim Nachschlagen von Wörtern. Andererseits lenken sie im Unterricht stark ab, weil viele heimlich Nachrichten schreiben. <mark class="hot">Der wichtigste Grund ist jedoch, dass man sich ohne Handy viel besser konzentrieren kann.</mark>', note:'<b>Argumente:</b> jeweils mit „weil“ und Beispiel – das stärkste zum Schluss.'},
+      {tag:'SCHLUSS', text:'Aus diesen Gründen finde ich, dass Handys in der Schule nur in den Pausen erlaubt sein sollten.', note:'<b>Fazit:</b> deine Meinung noch einmal klar auf den Punkt gebracht.'}
+    ]},
+  checkliste:['Deine Meinung ist klar erkennbar','Du hast mindestens zwei bis drei begründete Argumente','Zu den Argumenten gibt es Beispiele','Das stärkste Argument steht zuletzt','Der Schluss fasst deine Meinung zusammen'],
+  fehler:['Nur behaupten, ohne zu begründen','Keine Beispiele nennen','Keine klare Meinung beziehen','Die Argumente wild durcheinander'],
+  saetze:[
+    {g:'Meinung', items:['Meiner Meinung nach …','Ich bin der Ansicht, dass …']},
+    {g:'Argumente', items:['Ein wichtiges Argument ist …','… , weil …','Zum Beispiel …','Außerdem …','Hinzu kommt, dass …']},
+    {g:'Schluss', items:['Aus diesen Gründen …','Abschließend lässt sich sagen …']}
+  ]
+}
+];
+
+/* ---------- RENDER ---------- */
+function esc(s){return s;}
+function lighten(hex,p){ // mix hex toward white by p (0..1) -> rgba-ish via color-mix fallback
+  return hex;
+}
+function renderSection(d){
+  const segColors=[`color-mix(in srgb,${d.accent} 60%,#fff)`, d.accent, `color-mix(in srgb,${d.accent} 78%,#000 6%)`];
+  const segs=d.aufbau.map((s,i)=>`<div class="seg" style="flex:${s.w}; background:${[`color-mix(in srgb,${d.accent} 55%,#fff)`,d.accent,`color-mix(in srgb,${d.accent} 80%,#1a1a2e)`][i]}"><small>${s.t}</small><b>${Math.round(s.w)}%</b></div>`).join('');
+  const aufbauCards=d.aufbau.map(s=>`<div class="card"><h4>${s.t}</h4><p style="margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.55">${s.d}</p></div>`).join('');
+  const spec=d.spec.map(r=>`<li><span class="k">${r[0]}</span><span class="v">${r[1]}</span></li>`).join('');
+  const merk=d.merkmale.map(m=>`<li>${m}</li>`).join('');
+  const parts=d.beispiel.parts.map(p=>`<div class="ex-part"><span class="ex-tag">${p.tag}</span><div class="ex-row"><p class="ex-text">${p.text}</p><div class="ex-note">${p.note}</div></div></div>`).join('');
+  const chk=d.checkliste.map(c=>`<li>${c}</li>`).join('');
+  const err=d.fehler.map(c=>`<li>${c}</li>`).join('');
+  const phr=d.saetze.map(g=>`<div class="pg"><h5>${g.g}</h5>${g.items.map(i=>`<span class="chip">${i}</span>`).join('')}</div>`).join('');
+  const variants = d.varianten ? `<h3 class="block">Diese Varianten kann es geben</h3><div class="variants">${d.varianten.map(v=>`<div class="variant"><b>${v.t}</b><span>${v.d}</span></div>`).join('')}</div>` : '';
+  return `<section class="section" id="sec-${d.key}" style="--accent:${d.accent};--accent-ink:color-mix(in srgb,${d.accent} 55%,#000)">
+    <div class="hero"><div class="eyebrow">${d.eyebrow}</div><h2>${d.title}</h2><p class="tag">${d.tag}</p></div>
+    <div class="struct"><div class="bar">${segs}</div></div>
+    <h3 class="block">So ist ein Text aufgebaut</h3><div class="grid3">${aufbauCards}</div>
+    <div class="grid2" style="margin-top:18px"><div class="card"><h4>Steckbrief</h4><ul class="spec">${spec}</ul></div><div class="card"><h4>Merkmale</h4><ul class="ul">${merk}</ul></div></div>
+    <h3 class="block">Mustertext mit Erklärung</h3>
+    <div class="example"><div class="ex-head"><div class="ic">${ICON}</div><div class="t">${d.beispiel.titel}<small>${d.beispiel.sub}</small></div></div><div class="ex-body">${parts}</div></div>
+    <div class="grid2" style="margin-top:34px"><div class="card"><h4>Checkliste – darauf musst du achten</h4><ul class="ul check">${chk}</ul></div><div class="card"><h4>Typische Fehler</h4><ul class="ul cross">${err}</ul></div></div>
+    <h3 class="block">Nützliche Formulierungen</h3><div class="phrases">${phr}</div>
+    ${variants}
+  </section>`;
+}
+
+function renderOverview(){
+  const cards=DATA.map(d=>`<a class="ov-card" style="--c:${d.accent}" data-go="${d.key}"><div class="eb">${d.eyebrow}</div><h3>${d.nav}</h3><p>${d.tag}</p><div class="go">Ansehen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>`).join('');
+  return `<section class="section" id="sec-start">
+    <div class="ov-hero hero"><div class="eyebrow">DEUTSCH · SCHRIFTLICHE PRÜFUNG</div><h2>Alle Textsorten,<br>die kommen können.</h2><p class="tag">Such dir links eine Textsorte aus. Zu jeder findest du den Aufbau, die wichtigsten Merkmale, einen erklärten Mustertext, eine Checkliste und nützliche Formulierungen.</p></div>
+    <div class="ov-cards">${cards}</div>
+    <h3 class="block" style="margin-top:46px">Für jeden Text gilt</h3>
+    <div class="tips"><h3>Drei Schritte zu einem guten Text</h3><p class="sub">Egal welche Textsorte – mit diesem Ablauf gelingt jeder Aufsatz.</p>
+      <div class="steps">
+        <div class="step"><div class="n">SCHRITT 1</div><b>Planen</b><span>Angabe genau lesen, Textsorte erkennen, Ideen als Stichworte sammeln und ordnen.</span></div>
+        <div class="step"><div class="n">SCHRITT 2</div><b>Schreiben</b><span>Nach dem Plan schreiben: Einleitung, Hauptteil, Schluss – für jeden Gedanken ein eigener Absatz.</span></div>
+        <div class="step"><div class="n">SCHRITT 3</div><b>Überarbeiten</b><span>Am Ende laut durchlesen: Rechtschreibung, Satzanfänge und die passende Zeitform prüfen.</span></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* build nav + sections */
+const nav=document.getElementById('nav');
+const content=document.getElementById('content');
+nav.innerHTML = `<a data-go="start" class="active"><span class="dot" style="--d:#5B6BF0"></span>Übersicht</a>` +
+  DATA.map(d=>`<a data-go="${d.key}"><span class="dot" style="--d:${d.accent}"></span>${d.nav}</a>`).join('');
+content.innerHTML = renderOverview() + DATA.map(renderSection).join('');
+
+function show(key){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const id = key==='start' ? 'sec-start' : 'sec-'+key;
+  const el=document.getElementById(id); if(el) el.classList.add('active');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active', a.dataset.go===key));
+  document.querySelector('.main').scrollTop=0; window.scrollTo({top:0,behavior:'auto'});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go]'); if(!t) return;
+  e.preventDefault(); show(t.dataset.go);
+});
+show('start');
+</script>
+</body>
+</html>
